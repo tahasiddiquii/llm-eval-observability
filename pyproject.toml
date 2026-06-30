@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-eval-observability"
+version = "0.1.0"
+description = "An evaluation + observability harness for LLM/RAG systems — RAGAS-style metrics, LLM-as-a-judge, experiment A/B comparison, and Langfuse traces, gated in CI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = [
+  "llm", "evaluation", "llm-evaluation", "observability", "langfuse",
+  "ragas", "llm-as-a-judge", "rag", "llmops", "faithfulness", "ci-eval-gate",
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "langfuse>=2.0",
+  "rank-bm25>=0.2.2",
+  "rich>=13.7",
+  "python-dotenv>=1.0",
+  "tenacity>=8.3",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.30"]
+ragas = ["ragas>=0.1.7", "datasets>=2.19"]
+dev = ["pytest>=8.2", "ruff>=0.5", "mypy>=1.10", "pre-commit>=3.7"]
+
+[project.scripts]
+llm-eval = "llm_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tahasiddiquii/llm-eval-observability"
+Source = "https://github.com/tahasiddiquii/llm-eval-observability"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_eval"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true

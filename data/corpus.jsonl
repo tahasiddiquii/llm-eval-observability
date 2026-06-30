@@ -1,0 +1,14 @@
+{"id": "langfuse", "text": "Langfuse is an open source LLM observability platform that captures traces and spans for every request, metering token cost and latency and storing evaluation scores over time."}
+{"id": "llm-judge", "text": "LLM as a judge uses a strong language model to grade another model's output against a reference answer, scoring correctness and faithfulness instead of relying on brittle exact match."}
+{"id": "faithfulness", "text": "Faithfulness measures whether an answer is grounded in the retrieved context, so an unfaithful answer asserts claims that the supporting context does not contain."}
+{"id": "answer-relevancy", "text": "Answer relevancy measures how directly a response addresses the user question that was asked, independent of whether the underlying facts are correct."}
+{"id": "context-precision", "text": "Context precision is the fraction of retrieved chunks that are actually relevant to the question, penalizing a retriever that returns noisy or off topic passages."}
+{"id": "context-recall", "text": "Context recall checks whether every piece of information needed to answer the question was present somewhere in the retrieved context that the retriever returned."}
+{"id": "ragas", "text": "RAGAS is a framework for reference free evaluation of retrieval augmented generation pipelines, computing faithfulness, answer relevancy, context precision and context recall."}
+{"id": "bm25", "text": "BM25 is a sparse lexical ranking function that scores documents using term frequency and inverse document frequency, rewarding exact keyword overlap with the query."}
+{"id": "dense", "text": "Dense retrieval embeds queries and documents into vectors and ranks them by cosine similarity, capturing semantic meaning that goes beyond exact keyword matching."}
+{"id": "hallucination", "text": "Hallucination happens when a language model produces fluent but unsupported or false content, and grounding generation in retrieved context is the main defense against it."}
+{"id": "eval-gate", "text": "An evaluation gate runs a golden dataset inside continuous integration and fails the build when a quality metric regresses below its threshold, preventing silent drops."}
+{"id": "drift", "text": "Production monitoring watches for data drift and quality regression over time, raising an alert when live metrics diverge from the offline evaluation baseline."}
+{"id": "golden-dataset", "text": "A golden dataset is a curated collection of inputs paired with reference answers, used to measure quality consistently across model upgrades and prompt changes."}
+{"id": "cost-latency", "text": "Token cost and latency are first class metrics, and observability tooling meters the prompt and completion tokens of every call to aggregate spend per trace."}

@@ -1,0 +1,41 @@
+services:
+  # Default: run the evaluation quality gate, fully offline on the mock provider.
+  eval:
+    build: .
+    command: ["llm-eval", "eval"]
+    environment:
+      DEFAULT_PROVIDER: mock
+
+  # Optional A/B experiment runner: `docker compose run --rm compare`
+  compare:
+    build: .
+    command: ["llm-eval", "compare"]
+    environment:
+      DEFAULT_PROVIDER: mock
+
+  # Optional self-hosted Langfuse for live tracing: `docker compose --profile observability up`
+  # Then set LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_HOST=http://localhost:3000
+  # and run `llm-eval eval` to stream traces + scores.
+  langfuse:
+    image: langfuse/langfuse:2
+    profiles: ["observability"]
+    depends_on:
+      - langfuse-db
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@langfuse-db:5432/postgres
+      NEXTAUTH_SECRET: dev-secret-change-me
+      SALT: dev-salt-change-me
+      NEXTAUTH_URL: http://localhost:3000
+
+  langfuse-db:
+    image: postgres:16-alpine
+    profiles: ["observability"]
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - langfuse-db-data:/var/lib/postgresql/data
+
+volumes:
+  langfuse-db-data:

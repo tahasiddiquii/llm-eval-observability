@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Caches & tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated reports (the *_example.md versions are committed)
+reports/eval_report.md
+reports/experiment_comparison.md
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
