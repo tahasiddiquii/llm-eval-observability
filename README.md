@@ -1,8 +1,8 @@
 # llm-eval-observability
 
-> **You can't improve what you can't measure — or see.** An evaluation *and*
+> **You can't improve what you can't measure, or see.** An evaluation and
 > observability harness for LLM/RAG systems: RAGAS-style metrics, LLM-as-a-judge,
-> experiment A/B comparison, and full Langfuse traces — gated in CI.
+> experiment A/B comparison, and full Langfuse traces, gated in CI.
 
 [![CI](https://github.com/tahasiddiquii/llm-eval-observability/actions/workflows/ci.yml/badge.svg)](https://github.com/tahasiddiquii/llm-eval-observability/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
@@ -11,8 +11,8 @@
 [![Traced with Langfuse](https://img.shields.io/badge/observability-Langfuse-blue.svg)](https://langfuse.com)
 
 This repo evaluates a small RAG system **as a black box** and scores it on the
-metrics that actually matter in production — faithfulness, answer relevancy,
-context recall, retrieval hit-rate/MRR, and LLM-as-a-judge correctness — while
+metrics that actually matter in production: faithfulness, answer relevancy,
+context recall, retrieval hit-rate/MRR, and LLM-as-a-judge correctness, while
 streaming every evaluated example to **Langfuse** as a trace with the metrics
 attached as scores. A CI quality gate fails the build when any metric regresses.
 
@@ -53,7 +53,7 @@ flowchart LR
 | Capability | Where it lives |
 | --- | --- |
 | RAGAS-style faithfulness / answer-relevancy / context-recall | [`metrics/ragas_like.py`](src/llm_eval/metrics/ragas_like.py) |
-| Retrieval metrics — hit-rate, MRR, precision@k | [`metrics/retrieval.py`](src/llm_eval/metrics/retrieval.py) |
+| Retrieval metrics: hit-rate, MRR, precision@k | [`metrics/retrieval.py`](src/llm_eval/metrics/retrieval.py) |
 | LLM-as-a-judge correctness | [`metrics/judge.py`](src/llm_eval/metrics/judge.py) |
 | Langfuse tracing with per-metric **scores** | [`tracing.py`](src/llm_eval/tracing.py) |
 | Experiment A/B comparison (retrieval depth) | [`experiments.py`](src/llm_eval/experiments.py) |
@@ -87,14 +87,14 @@ cp .env.example .env
 # LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY      (stream traces + scores)
 ```
 
-The metric definitions don't change — only what's being graded.
+The metric definitions don't change, only what's being graded.
 
 ---
 
 ## Why two configs differ (the point of evals)
 
 `llm-eval compare` runs the same dataset at different retrieval depths. A shallow
-retriever misses gold documents; deeper retrieval recovers them — and the metrics
+retriever misses gold documents; deeper retrieval recovers them, and the metrics
 *show* it instead of you guessing. See
 [`reports/experiment_comparison_example.md`](reports/experiment_comparison_example.md).
 
@@ -107,7 +107,7 @@ retriever misses gold documents; deeper retrieval recovers them — and the metr
   in CI with zero keys or spend. Swap providers with one env var.
 - **Metrics are honest lexical implementations.** Faithfulness, relevancy, and
   context-recall are computed transparently (token-level), with an optional
-  `ragas` extra for model-graded versions — same metric names, comparable reports.
+  `ragas` extra for model-graded versions, same metric names, comparable reports.
 - **Observability is a first-class output.** Every evaluated example is a Langfuse
   trace and every metric is a Langfuse score, which is how you track quality over
   time and catch regressions in prod, not just in CI.
@@ -139,4 +139,4 @@ Python · Pydantic · **Langfuse** · BM25 · RAGAS-style metrics · LLM-as-a-ju
 
 ---
 
-Built by [Taha Siddiqui](https://github.com/tahasiddiquii) — AI engineer focused on agent harness engineering and LLM observability. Part of a four-repo series: [agent harness](https://github.com/tahasiddiquii/ai-harness), evaluation & observability (this repo), [guardrails & red-teaming](https://github.com/tahasiddiquii/llm-guardrails-redteam), and [hybrid + graph RAG](https://github.com/tahasiddiquii/hybrid-graph-rag).
+Built by [Taha Siddiqui](https://github.com/tahasiddiquii), an AI engineer focused on agent harness engineering and LLM observability. Part of a four-repo series: [agent harness](https://github.com/tahasiddiquii/ai-harness), evaluation and observability (this repo), [guardrails and red-teaming](https://github.com/tahasiddiquii/llm-guardrails-redteam), and [hybrid and graph RAG](https://github.com/tahasiddiquii/hybrid-graph-rag).
